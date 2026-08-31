@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Portfolio - Creative Developer & Interaction Designer. Explore digital experiences, interactive design, and creative code.">
+  <title>Alex Vance — Creative Developer & Interaction Designer</title>
+
+  <!-- Google Fonts: Space Grotesk (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       Loading Screen Overlay
+       ======================================================================== -->
+  <div id="loader-overlay" class="loader-overlay" aria-live="polite">
+    <div class="loader-ambient-glow"></div>
+    <div class="loader-content">
+      <!-- Circular Progress Ring -->
+      <div class="loader-ring-wrapper">
+        <svg class="loader-svg" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="loaderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c084fc" />
+              <stop offset="50%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#4c1d95" />
+            </linearGradient>
+          </defs>
+          <circle class="loader-circle-bg" cx="60" cy="60" r="52" />
+          <circle id="loader-circle-progress" class="loader-circle-progress" cx="60" cy="60" r="52" />
+        </svg>
+        <div id="loader-percent" class="loader-percent">0<span>%</span></div>
+      </div>
+
+      <div class="loader-caption">Bringing experience to life</div>
+      
+      <!-- Linear Progress Bar -->
+      <div class="loader-bar-track">
+        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      </div>
+      <div id="loader-status" class="loader-status-text">Preloading interactive frames...</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Interactive Canvas & Ambient Effects
+       ======================================================================== -->
+  <div class="canvas-wrapper">
+    <canvas id="hero-canvas"></canvas>
+  </div>
+  <div class="ambient-glow top-left"></div>
+  <div class="ambient-glow bottom-right"></div>
+  <div class="vignette-overlay"></div>
+
+  <!-- ========================================================================
+       Hero Section Container
+       ======================================================================== -->
+  <div id="hero-container" class="hero-container">
+    
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <!-- Left: Logo & Monogram -->
+      <a href="#home" class="nav-logo" id="brand-logo" aria-label="Alex Vance Portfolio">
+        <span class="logo-badge">AV</span>
+        <span>Alex Vance</span>
+        <span class="logo-tag">Design &amp; Code</span>
+      </a>
+
+      <!-- Center: Capsule Pill Navigation -->
+      <nav class="nav-center-pill" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <div class="nav-dropdown">
+          <a href="#projects" class="nav-link">
+            Projects <span class="dropdown-arrow">▾</span>
+          </a>
+          <div class="dropdown-menu">
+            <a href="#web" class="dropdown-item">Web Experiences <span>↗</span></a>
+            <a href="#interactive" class="dropdown-item">Interactive 3D <span>↗</span></a>
+            <a href="#creative" class="dropdown-item">Creative Dev <span>↗</span></a>
+          </div>
+        </div>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <!-- Right: Utility / Action Buttons -->
+      <div class="nav-actions">
+        <button class="icon-btn" id="btn-search" aria-label="Search">
+          <svg viewBox="0 0 24 24">
+            <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.395 1.414-1.414-4.395-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-menu" aria-label="Open Menu">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Hero Content: Split Layout -->
+    <main class="hero-main">
+      
+      <!-- Left Content Block -->
+      <section class="hero-card hero-left-block" aria-labelledby="left-card-title">
+        <div class="card-badge">
+          <span class="status-indicator"></span>
+          Interactive Portfolio
+        </div>
+        <h1 id="left-card-title" class="card-title">
+          Crafting <span class="italic-accent">Digital Realms</span> &amp; Motion
+        </h1>
+        <p class="card-desc">
+          Building tactile web interfaces, dynamic animations, and memorable digital experiences at the intersection of design and engineering.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary" id="btn-view-work">
+            <span>View Work</span>
+            <svg viewBox="0 0 24 24">
+              <path d="M11.293 4.707 17.586 11H4v2h13.586l-6.293 6.293 1.414 1.414L21.414 12l-8.707-8.707-1.414 1.414z"/>
+            </svg>
+          </a>
+          <a href="#about" class="btn btn-ghost" id="btn-learn-more">
+            <span>Learn More</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Center Spacer: Character Focus Area with Subtle Hint -->
+      <div class="hero-center-spacer" aria-hidden="true">
+        <div class="interaction-hint">
+          <span class="hint-dot"></span>
+          <span>Move cursor or swipe horizontally</span>
+        </div>
+      </div>
+
+      <!-- Right Content Block -->
+      <section class="hero-card hero-right-block" aria-labelledby="right-card-title">
+        <div class="card-badge">
+          <span>●</span>
+          Available For Work
+        </div>
+        <h2 id="right-card-title" class="card-title">
+          Let’s Build Something <span class="italic-accent">Extraordinary</span>
+        </h2>
+        <p class="card-desc">
+          Open for freelance projects, creative direction, and select team collaborations worldwide.
+        </p>
+        <div class="btn-group">
+          <a href="#contact" class="btn btn-primary" id="btn-contact">
+            <span>Contact Me</span>
+            <svg viewBox="0 0 24 24">
+              <path d="M20 4H4c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2zm0 2v.511l-8 5.333-8-5.333V6h16zM4 18V9.044l7.445 4.963a1 1 0 0 0 1.11 0L20 9.044 20.002 18H4z"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pinned Footer Bar -->
+    <footer class="footer-bar">
+      <div class="footer-copy">
+        &copy; 2026 <strong>Alex Vance</strong> &mdash; Crafted with Code &amp; Motion
+      </div>
+      <div class="social-links" aria-label="Social Media Links">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-item">GH</a>
+        <span class="social-divider">&bull;</span>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-item">LI</a>
+        <span class="social-divider">&bull;</span>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-item">TW</a>
+        <span class="social-divider">&bull;</span>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-item">IG</a>
+        <span class="social-divider">&bull;</span>
+        <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-item">DR</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript Engine -->
+  <script src="script.js"></script>
+</body>
+</html>
